@@ -70,8 +70,7 @@ Then launch `mpv(1)` from within that directory, i.e.:
 
 If the `-v` switch was specified, the following information (or similar) should get displayed on the `mpv(1)` launch terminal:
 
-	[cplayer] Command line options: '--idle' '--pause' '-audio-device=alsa/gbd' '--loop=inf' 'bar.mp3' 'foo.mp3' 'oof.mp3' 'rab.mp3' '-v'
-	[cplayer] mpv 0.23.0 (C) 2000-2016 mpv/MPlayer/mplayer2 projects
+	[cplayer] Command line options: '--idle' '--pause' '-audio-device=alsa/gbd' '--loop-playlist' 'bar.mp3' 'foo.mp3' 'oof.mp3' 'rab.mp3' '-v'
 	...
 	[webui] loading mp.defaults
 	[global] user path: '/home/$USER/.config/mpv/scripts/webui.lua' -> '/home/$USER/.config/mpv/scripts/webui.lua'
