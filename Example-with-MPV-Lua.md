@@ -50,7 +50,7 @@ place a bunch of mp3 files in some directory, e.g. `~/tracks`. For instance
 Then launch `mpv(1)` from within that directory, i.e.:
 
     $ cd ~/tracks
-    $ mpv --idle --pause -audio-device=alsa/gbd --loop-playlist *mp3 [-v]
+    $ mpv --idle --pause -audio-device=alsa/gbd --loop-playlist *mp3 [-v] [--no-audio-display]
 
 * __NOTE:__ For older versions of MPV i.e. `mpv --version` less than v0.23.0:
 
@@ -67,6 +67,8 @@ Then launch `mpv(1)` from within that directory, i.e.:
 * `--idle` makes `mpv(1)` wait idly instead of quitting when there is no file to 
    play. This is mostly useful in *input mode* (a.k.a slave mode), where `mpv(1)`
    can be controlled through input commands. 
+* `--no-audio-display` or `--audio-display=no` prevents the CLI mode MPV from popping up the cover art image
+  (if available) of the audio file
 
 If the `-v` switch was specified, the following information (or similar) should get displayed on the `mpv(1)` launch terminal:
 
