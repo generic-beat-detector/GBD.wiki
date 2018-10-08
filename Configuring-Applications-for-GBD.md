@@ -41,7 +41,7 @@ The following command lines are used to specify the `gbd` virtual PCM device dis
 
 * `mpv(1)`
 
-		$ mpv -audio-device=alsa/gbd foo.mp3 -v
+		$ mpv -audio-device=alsa/gbd foo.mp3 -v [--no-audio-display]
 		...
 		[ao] Trying audio driver 'alsa'
 		[ao] Using preferred device 'gbd'
@@ -61,6 +61,9 @@ The following command lines are used to specify the `gbd` virtual PCM device dis
 		...
 		[cplayer] AO: [alsa] 44100Hz stereo 2ch s16
 		[cplayer] AO: Description: ALSA audio output
+
+  The optional `--no-audio-display` or `--audio-display=no` switch prevents the CLI mode MPV from popping up the cover art 
+  image (if available) of the audio file. 
 
   * __NOTE:__ For older versions of MPV, i.e. `mpv --version` less than v0.23.0:
 
