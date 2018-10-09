@@ -146,10 +146,10 @@ An example configuration can be seen in [*GBD with MPV/Lua Web Interface*](https
 
 <h4>Comments:</h4>
 
-* Since a Bluetooth setup inescapably involves streaming of audio signals, it is inherently prone to interruptions of sound 
+* Since a Bluetooth setup inescapably involves wireless streaming of audio signals, it is inherently prone to interruptions of sound 
   during playback due to electrical interference, signal loss, etc. Web configurations, 
   on the other hand, provide a way around this problem since the audio player resides locally w.r.t the web server, 
-  i.e. no streaming of audio signals is involved (i.e. at least between the audio player and GBD client). An implicit plus of the web UI approach is that the 
+  i.e. no wireless streaming of audio signals is involved -- at least between the audio player and GBD client (PCM plugin). An implicit plus of the web UI approach is that the 
   user device need not have an audio player installed.
 
 * The web based configuration presents power consumption savings for the user's (battery 
