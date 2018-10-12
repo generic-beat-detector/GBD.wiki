@@ -28,8 +28,9 @@ possible ABI issues if you intend to use a different Raspberry platform.
 
 ### GBD Client (PCM Plugin) Install
 
-The `gbdclient/gbdclient.c` file defines an *ALSA external PCM filter plugin* for a GNU/Linux-based economy GBD setup.
-ALSA is the official/core sound system for GNU/Linux. To build and install this PCM plugin:
+The `gbdclient/gbdclient.c` file defines an *ALSA external PCM filter plugin* for a GNU/Linux-based GBD setup.
+ALSA is the official/core sound system for GNU/Linux. This PCM plugin works transparently for both an economy or 
+standalone RPi GBD model. To build and install this PCM plugin on an x86_64 host (i.e. economy GBD setup):
 
       $ cd gbdclient
       $ mv Makefile-x86_64 Makefile
@@ -45,22 +46,24 @@ to `/usr/lib/$ARCH/alsa-lib`.
 ## GBD Quick Start
 
 Chapter [*ALSA Configuration*](https://github.com/generic-beat-detector/GBD/wiki/ALSA-Configuration) discusses 
-advanced ALSA system configuration for a GBD PCM plugin (i.e. GBD client) for use in real world scenarios. Chapter [*Configuring Applications For GBD*](https://github.com/generic-beat-detector/GBD/wiki/Configuring-Applications-for-GBD) presents examples of configuring various audio applications to use these advanced ALSA/GBD PCM plugins.
+advanced ALSA system configuration (i.e. *ALSA virtual PCM device* definitions) for GBD use in real world scenarios. Chapter [*Configuring Applications For GBD*](https://github.com/generic-beat-detector/GBD/wiki/Configuring-Applications-for-GBD) presents examples of configuring various audio applications for use with those ALSA 
+virtual PCM devices.
 
-This section provides an entry-point and test configuration for an ALSA-based GBD client. 
+This section provides an entry-point ALSA PCM device definition and test setup for the supplied ALSA PCM plugin. 
 
-### Audio Signal PCM Parameters in the GBD Framework
+### Audio Signal PCM Parameters for the GBD Framework
 
-* <i>Signal length</i>
+* <i>Signal Length and Channel Count</i>
 
   The beat detection algorithm assumes input signals of 1024 samples
-  per channel. GBD currently only supports stereo signals with interleaved
-  channel samples.
+  per channel. The standard (supplied) ALSA-based PCM plugin currently supports stereo signals only, and
+  expects the channel samples in the *ALSA frames* of its input ALSA PCM signal to have been interleaved.
 
 * <i>Sample format</i>
 
   The GBD library runtime mechanism borrows from LADSPA.  Its prototyping platform was the ALSA/LADSPA framework. As a result, the GBD DSP algorithms assume PCM samples encoded in the ALSA `FLOAT` format. This conversion from PCM 
-  integer to ALSA `FLOAT` is either performed automatically in an ALSA/LADSPA setup (the default setup assumed in this guide), or will performed by the PCM plugin writer developing for another platform. See [*Notes for GBD Client PCM Plugin Writers*](https://github.com/generic-beat-detector/GBD/wiki/Notes-for-GBD-Client-PCM-Plugin-Writers).
+  integer to ALSA `FLOAT` is either performed automatically in an ALSA/LADSPA setup (the default setup assumed in this guide), or will performed by the PCM plugin writer developing for another platform. See [*Notes for GBD Client PCM Plugin Writers*](https://github.com/generic-beat-detector/GBD/wiki/Notes-for-GBD-Client-PCM-Plugin-Writers). The 
+  recommended PCM integer encoding before the conversion to ALSA `FLOAT` is `S16`.
 
 * <i>Sample rate</i>
 
@@ -78,8 +81,9 @@ This section provides an entry-point and test configuration for an ALSA-based GB
 	  $ ./gbdserver -p 7777
 
   At this juncture, the GBD server will first attempt to authenticate 
-  itself with a remote server on the Internet before starting to listen
-  for incoming connections from a GBD client. Authentication may take a 
+  itself either using local keys on disk (commercial version) or with a remote server on the Internet (freeware version)
+  before starting to listen
+  for incoming connections from a GBD client. Remote authentication may take a 
   few seconds. If it prints
 
   	  >> Authenticating... (Success)
@@ -91,7 +95,7 @@ This section provides an entry-point and test configuration for an ALSA-based GB
   will print the reason for "denial of service" and quit. Also see 
   [*A Known GBD Server IPC Issue*]( https://github.com/generic-beat-detector/GBD/wiki/Quick-Start#abrupt-rpi-shutdown-and-stale-ipc-files) that may occur during application startup.
 
-  __NOTES:__
+  __Notes for freeware GBD:__
   
 	* The GBD server instance only requires Internet 
 	  connectivity for this one-time and start-up authentication phase. 
@@ -117,10 +121,10 @@ This section provides an entry-point and test configuration for an ALSA-based GB
 	  Proto Recv-Q Send-Q Local Address  Foreign Address State   PID/Program name
 	  tcp        0      0 0.0.0.0:7777   0.0.0.0:*       LISTEN  29122/gbdserver 
 
-  At this point, the GBD server is up and running and ready to pass audio 
-  signals to the GBD library for realtime beat analysis. What is now required
-  is to configure the host system for the audio player to deliver signals with
-  the expected *PCM parameters* to the GBD client PCM plugin.
+  At this point, the GBD server is up and running; ready to receive PCM signals from the
+  GBD client and to pass them to the GBD library for realtime beat analysis. What is now required
+  is to configure the GBD client's host system (i.e. ALSA in this case) to deliver signals with the 
+  expected PCM parameters to the GBD PCM plugin.
 
 <h4>STEP 2, <i>GBD PCM Plugin Setup</i></h4>
 
@@ -145,19 +149,17 @@ This section provides an entry-point and test configuration for an ALSA-based GB
 
   __NOTE:__ The GBD client PCM plugin should always be configured for ALSA PCM plugins
   such as `hw`, `plug`, and `dmix`. Using ALSA PCM plugins is generally incompatible with
-  sound server (notably, PulseAudio) services -- especially on system whose h/w lacks stream mixing capabilities.
+  sound server (notably, PulseAudio) services -- especially on systems that lack H/W stream mixing capabilities.
 
-  So before proceeding with the GBD test below, first check whether a sound server (or any other resource other 
-  than ALSA) has claimed the special device file for playback, e.g.
+  So before proceeding with the GBD test below, first check whether some other resource has claimed the special device file for playback, e.g.
 
       $ aplay -D plughw foo.wav
       aplay: main:722: audio open error: Device or resource busy
 
-  If you see this error, and assuming that no other instance of an 
-  application was using, say, `hw` (on systems that lack h/w mixing
-  capability), then this error indicates that some non-ALSA resource has
-  claimed the playback device file. See section [*ALSA PCM Plugins vs. Sound Servers*](https://github.com/generic-beat-detector/GBD/wiki/ALSA-Configuration#alsa-pcm-plugins-vs-sound-servers) for tips on how
-  to free the system's sound resources.
+  On hardware that does not support PCM stream mixing, likely causes of this error include sound server instances
+  or some other active application using, say, `hw`. Stop any and all other programs currently performing playback.
+  If this problem persists, See section [*ALSA PCM Plugins vs. Sound Servers*](https://github.com/generic-beat-detector/GBD/wiki/ALSA-Configuration#alsa-pcm-plugins-vs-sound-servers) for a more detailed discussion on how to identify
+  the audio application contending for the playback device.
 
 * Now test the GBD PCM plugin configuration using the `aplay(1)` commandline shown below. The (very important)
   `--period-size 1024` parameter specifies signals of 1024 ALSA frames per ALSA period and the `-v` switch is used to print out the software conversions and PCM parameters at the various stages of the ALSA PCM plugin pipeline. The
@@ -259,7 +261,7 @@ On the RPi machine:
 
 On the GBD client (PCM plugin) host:
 
-* Re-run the `aplay(1)` command. If testing with the supplied demo track, then you should witness the same exact beat detection output as shown in this [*demo video*](https://youtu.be/1wmrO51TZqA).
+* Re-run the `aplay(1)` command. If testing with [*gbd-house-mix.wav*](https://www.dropbox.com/s/j16x71cybl6cdy7/gbd-house-mix.wav?dl=0), then you should witness the same *exact* beat detection output as shown on [*Youtube GBD OpenGL Demo video*](https://youtu.be/1wmrO51TZqA).
  
 The GBD test instructions outlined in this section have been tested and re-tested. Until one succeeds with this most
 basic GBD setup and test, please refrain from raising or opening an issue.
