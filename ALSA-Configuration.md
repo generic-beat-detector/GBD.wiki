@@ -40,39 +40,63 @@ allow deterministic control of an audio stream's PCM parameters, notably
 the ALSA period size. The beat detection algorithm by the GBD library is
 particularly sensitive to this parameter. Sound servers implement their 
 own buffering mechanisms to control sound flows between their clients. This
-leads to unpredictable latencies and jitter. 
+leads to unpredictable latencies and *jitter* (i.e. the statistical distribution,
+or simply variance, in latencies). 
 
 On systems with a sound server installed, first test whether the sound
-server (or any other resource other than ALSA) has claimed the device
-file for the playback device, e.g.
+server (or any other resource) has claimed the playback device, e.g.
 
     $ aplay -D plughw foo.wav
     aplay: main:722: audio open error: Device or resource busy
 
-Assuming that no other instance of an application was using, say, `hw` (on
-systems that lack h/w mixing capability) , then this error indicates that
-some non-ALSA resource has claimed the playback device file. For example:
+On hardware that does not support PCM stream mixing, likely causes of this error include sound server instances
+or some other active application using, say, `hw`. The obvious solution is to stop any and all other programs 
+currently performing playback. Nevertheless, some applications either run in the background or make use of the
+sound system in unexpected ways, making it not so easy to identify and stop them. The following examples present
+a few tricks that can be employed when troubleshooting these matters:
 
-    $ sudo lsof -w /dev/snd/pcmC0D0p 
-    COMMAND   PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
-    audacity 5808 user  mem    CHR  116,3           513 /dev/snd/pcmC0D0p
-    audacity 5808 user  164u   CHR  116,3      0t0  513 /dev/snd/pcmC0D0p
-    audacity 5808 user  166u   CHR  116,3      0t0  513 /dev/snd/pcmC0D0p
-    ...
+* *Example 1:*
 
-*where:*
+  Consider,
 
-* `/dev/snd/pcmC0D0p` is the PCM (`pcm`) device file for the audio interface's card0 (`C0`) device0 (`D0`) playback (`p`) unit. On this machine, this interface happened to be a 3.5mm line-out. Check `/proc/asound/devices` to view the mappings between the audio interface's cards and devices.
+      $ sudo lsof -w /dev/snd/pcmC0D0p 
+      COMMAND   PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+      audacity 5808 user  mem    CHR  116,3           513 /dev/snd/pcmC0D0p
+      audacity 5808 user  164u   CHR  116,3      0t0  513 /dev/snd/pcmC0D0p
+      audacity 5808 user  166u   CHR  116,3      0t0  513 /dev/snd/pcmC0D0p
+      ...
 
-In this particular instance, `audacity(1)`'s playback settings were `default`, which is a special PCM Plugin
-typically configured for the distro's default sound server. Executing,
+  *where:*
 
-    $ kill -15 `pidof audacity`
-    $ sync
-    $ sudo lsof -w /dev/snd/pcmC0D0p  ## empty output
+  * `/dev/snd/pcmC0D0p` is the PCM (`pcm`) device file for the audio interface's card0 (`C0`) device0 (`D0`) playback   (`p`) unit. On this machine, this interface happened to be a 3.5mm line-out. Check `/proc/asound/devices` to view the mappings between the audio interface's cards and devices.
 
-allowed the `aplay(1)` command above to succeed. Once you are good to go with the native ALSA PCM plugins, then you 
-are implicitly cleared for tests with the GBD client PCM plugin.
+  In this particular instance, `audacity(1)`'s playback settings were `default`, which is a special PCM Plugin
+  typically configured for the distro's default sound server. Executing,
+
+      $ kill -15 `pidof audacity`
+      $ sync
+      $ sudo lsof -w /dev/snd/pcmC0D0p  ## empty output
+
+  allowed the `aplay(1)` command above to succeed. 
+
+* *Example 2:*
+
+  A notorious culprit that is hard to pin-point is a browser instance running some brand of JavaScript Audio 
+  (e.g. Web Audio API) code. It is not uncommon that merely loading a page with the associated JavaScript causes
+  the web browser to attempt 
+  to claim the playback sound device even if no audio is immediately being streamed. On systems with a sound server
+  installed as the default audio subsystem, `lsof(1)` is quite likely to report:
+
+      $ sudo lsof -w +c 11 /dev/snd/pcmC0D0p
+      COMMAND      PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+      pulseaudio 15366 user  mem    CHR  116,3           561 /dev/snd/pcmC0D0p
+      pulseaudio 15366 user   22u   CHR  116,3      0t0  561 /dev/snd/pcmC0D0p
+
+  Try this by visiting any video hosting site. Notice that `COMMAND` now reads `pulseaudio` and not the name of the audio application (i.e. the browser). Try closing the browser page/tab. Run `sync(1)` then `lsof(1)` to check whether the audio device has 
+  been released. 
+
+Once you are good to go with the native ALSA PCM plugins, then you are implicitly cleared for tests with the GBD 
+client (PCM plugin).
 
 ## ALSA Virtual PCM Devices for GBD
 
