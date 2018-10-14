@@ -49,15 +49,15 @@ Chapter [*ALSA Configuration*](https://github.com/generic-beat-detector/GBD/wiki
 advanced ALSA system configuration (i.e. *ALSA virtual PCM device* definitions) for GBD use in real world scenarios. Chapter [*Configuring Applications For GBD*](https://github.com/generic-beat-detector/GBD/wiki/Configuring-Applications-for-GBD) presents examples of configuring various audio applications for use with those ALSA 
 virtual PCM devices.
 
-This section provides an entry-point ALSA PCM device definition and test setup for the supplied ALSA PCM plugin. 
+This section provides an entry-point ALSA PCM device definition and test setup for the `gbdclient/gbdclient.c` PCM plugin. 
 
 ### Audio Signal PCM Parameters for the GBD Framework
 
 * <i>Signal Length and Channel Count</i>
 
   The beat detection algorithm assumes input signals of 1024 samples
-  per channel. The standard (supplied) ALSA-based PCM plugin currently supports stereo signals only, and
-  expects the channel samples in the *ALSA frames* of its input ALSA PCM signal to have been interleaved.
+  per channel. The `gbdclient/gbdclient.c` PCM plugin currently supports stereo signals only, and
+  expects the channel samples in the *ALSA frames* of its input signal to have been interleaved.
 
 * <i>Sample format</i>
 
@@ -89,7 +89,7 @@ This section provides an entry-point ALSA PCM device definition and test setup f
   	  >> Authenticating... (Success)
 	  >> Listening for incoming gbdclient connections on port: 7777
 
-  it means that authentication was successful and that an audio application
+  then it means that authentication was successful and that an audio application
   (via the GBD client) may establish a connection and begin streaming 
   audio signals. Otherwise, if authentication failed, the `gbdserver` instance
   will print the reason for "denial of service" and quit. Also see 
@@ -151,14 +151,14 @@ This section provides an entry-point ALSA PCM device definition and test setup f
   such as `hw`, `plug`, and `dmix`. Using ALSA PCM plugins is generally incompatible with
   sound server (notably, PulseAudio) services -- especially on systems that lack H/W stream mixing capabilities.
 
-  So before proceeding with the GBD test below, first check whether some other resource has claimed the special device file for playback, e.g.
+  So before proceeding with the GBD test below, first check whether some other resource has claimed the playback device, e.g.
 
       $ aplay -D plughw foo.wav
       aplay: main:722: audio open error: Device or resource busy
 
-  On hardware that does not support PCM stream mixing, likely causes of this error include sound server instances
-  or some other active application using, say, `hw`. Stop any and all other programs currently performing playback.
-  If this problem persists, See section [*ALSA PCM Plugins vs. Sound Servers*](https://github.com/generic-beat-detector/GBD/wiki/ALSA-Configuration#alsa-pcm-plugins-vs-sound-servers) for a more detailed discussion on how to identify
+  On hardware that does not support PCM stream mixing, likely causes of this error include active instances of sound server clients 
+  or some other application using, say, `hw`. Stop all other programs currently performing playback.
+  If this problem persists, see section [*ALSA PCM Plugins vs. Sound Servers*](https://github.com/generic-beat-detector/GBD/wiki/ALSA-Configuration#alsa-pcm-plugins-vs-sound-servers) for a more detailed discussion on how to identify
   the audio application contending for the playback device.
 
 * Now test the GBD PCM plugin configuration using the `aplay(1)` commandline shown below. The (very important)
