@@ -31,7 +31,7 @@ the user will edit the `~/.asoundrc` config file when defining a custom virtual 
 ### ALSA PCM Plugins vs. Sound Servers
 
 On systems that don't support hardware audio stream mixing, using native ALSA PCM plugins is generally 
-not compatible with PulseAudio -- or other sound server -- services. 
+not compatible with [*PulseAudio*](https://www.freedesktop.org/wiki/Software/PulseAudio/) -- or other sound server -- services. 
 In other words, audio applications must either exclusively use one audio framework or the other.
 
 The GBD client PCM plugin should always be configured for ALSA PCM plugins
@@ -49,10 +49,9 @@ server (or any other resource) has claimed the playback device, e.g.
     $ aplay -D plughw foo.wav
     aplay: main:722: audio open error: Device or resource busy
 
-On hardware that does not support PCM stream mixing, likely causes of this error include sound server instances
-or some other active application using, say, `hw`. The obvious solution is to stop any and all other programs 
+On hardware that does not support PCM stream mixing, likely causes of this error include active instances of sound server clients or some other application using, say, `hw`. The obvious solution in this scenario would be to stop or terminate all other programs 
 currently performing playback. Nevertheless, some applications either run in the background or make use of the
-sound system in unexpected ways, making it not so easy to identify and stop them. The following examples present
+sound system in unexpected ways, making it quite difficult to identify and stop them. The following examples present
 a few tricks that can be employed when troubleshooting these matters:
 
 * *Example 1:*
@@ -70,8 +69,8 @@ a few tricks that can be employed when troubleshooting these matters:
 
   * `/dev/snd/pcmC0D0p` is the PCM (`pcm`) device file for the audio interface's card0 (`C0`) device0 (`D0`) playback   (`p`) unit. On this machine, this interface happened to be a 3.5mm line-out. Check `/proc/asound/devices` to view the mappings between the audio interface's cards and devices.
 
-  In this particular instance, `audacity(1)`'s playback settings were `default`, which is a special PCM Plugin
-  typically configured for the distro's default sound server. Executing,
+  In this particular instance, `audacity(1)`'s playback settings were `default`, which is a special ALSA PCM Plugin
+  typically configured for the distro's default sound server -- `pulseaudio(1)` in this case. Executing,
 
       $ kill -15 `pidof audacity`
       $ sync
@@ -81,22 +80,20 @@ a few tricks that can be employed when troubleshooting these matters:
 
 * *Example 2:*
 
-  A notorious culprit that is hard to pin-point is a browser instance running some brand of JavaScript Audio 
-  (e.g. Web Audio API) code. It is not uncommon that merely loading a page with the associated JavaScript causes
-  the web browser to attempt 
-  to claim the playback sound device even if no audio is immediately being streamed. On systems with a sound server
-  installed as the default audio subsystem, `lsof(1)` is quite likely to report:
+  Web browser instances running some brand of JavaScript Audio code (e.g. Web Audio API) are quite a notorious breed.
+  It is not uncommon that merely loading a page with the associated JavaScript causes the web browser to attempt 
+  to claim the playback sound device even if no audio is immediately being streamed. In these scenarios, and on systems with a sound server installed as the default audio subsystem, `lsof(1)` is quite likely to report:
 
       $ sudo lsof -w +c 11 /dev/snd/pcmC0D0p
       COMMAND      PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
       pulseaudio 15366 user  mem    CHR  116,3           561 /dev/snd/pcmC0D0p
       pulseaudio 15366 user   22u   CHR  116,3      0t0  561 /dev/snd/pcmC0D0p
 
-  Try this by visiting any video hosting site. Notice that `COMMAND` now reads `pulseaudio` and not the name of the audio application (i.e. the browser). Try closing the browser page/tab. Run `sync(1)` then `lsof(1)` to check whether the audio device has 
-  been released. 
+  Try this by visiting any video/music hosting site. Notice that `COMMAND` now reads `pulseaudio` and not the name of the audio application (i.e. the browser). 
 
-Once you are good to go with the native ALSA PCM plugins, then you are implicitly cleared for tests with the GBD 
-client (PCM plugin).
+  Now try closing the respective browser window/tab, and then execute `sync(1)` then `lsof(1)` to check whether the audio device has been released. 
+
+Once you are good to go with the native ALSA PCM plugins, then you are implicitly cleared for tests with the GBD ALSA PCM plugin.
 
 ## ALSA Virtual PCM Devices for GBD
 
