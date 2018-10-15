@@ -26,11 +26,11 @@ It is very important to understand the general direction that GBD development an
   Freeware binaries will be compiled and tested for only a specific Rasbpian version (currently Stretch Release 9.4) and on a given Rasperry Pi model -- but H/W may not be too critical a factor as long as it supports the
 floating-point ABI used (see comments in section [*ABI compatibility*](https://github.com/generic-beat-detector/GBD/wiki/GBD-Releases-and-Directions#abi-compatibility-raspbian-and-gbd-releases) below); Raspberry Pi model 3B was used for development of this release. These binaries may or may not execute on other Raspbian releases.
 
-  Freeware is supplied primarily to allow for testing and accessing
-  GBD performance. Hopefully, this scheme will allow a maker to judge
+  Freeware is supplied primarily to allow for testing and assessing
+  GBD performance. Hopefully, this scheme will allow makers to judge
   whether or not GBD satisfies their criteria or purposes before, say,
   committing themselves to a commercial version. Commercial releases do
-  not require require Internet connectivity and authentication.
+  not require require Internet connectivity for authentication.
   
 * Commercial versions
 
@@ -133,8 +133,8 @@ In addition, given the compiler flags used, these GBD binaries will probably als
 
 * *RPi Board Revision:*
 
-	* In brief, `0xa22082` (see `/proc/cpuinfo` output above) means RPi Model 3B, 1 GB, and Embest (Manufacturer)
-	* In detail, `0xa22082` translates to `101000100010000010000010` binary
+	* In brief: `0xa22082` (see `/proc/cpuinfo` output above) means RPi Model 3B, 1 GB, and Embest (Manufacturer)
+	* In detail: `0xa22082` translates to the `101000100010000010000010` binary
       encoding for the New-style revision codes, i.e. `uuuuuuuuFMMMCCCCPPPPTTTTTTTTRRRR`
 	  *where:*
 
