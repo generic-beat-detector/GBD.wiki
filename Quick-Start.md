@@ -56,8 +56,8 @@ This section provides an entry-point ALSA PCM device definition and test setup f
 * <i>Signal Length and Channel Count</i>
 
   The beat detection algorithm assumes input signals of 1024 samples
-  per channel. The `gbdclient/gbdclient.c` PCM plugin currently supports stereo signals only, and
-  expects the channel samples in the *ALSA frames* of its input signal to have been interleaved.
+  per channel. The `gbdclient/gbdclient.c` PCM plugin currently supports stereo signals only. It
+  expects interleaved L/R channel samples in the *ALSA frames*.
 
 * <i>Sample format</i>
 
