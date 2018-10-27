@@ -49,12 +49,12 @@ floating-point ABI used (see comments in section [*ABI compatibility*](https://g
 
 ## ABI Compatibility: Raspbian and GBD Releases
 
-As noted, GBD (i.e. the freeware versions) will only be maintained for a specific Rasbian release; for a period of time
+As noted, freeware GBD will only be maintained for a specific Rasbian release; for a period of time
 before being ported to a newer Raspbian release. Commercial versions, however, will actively be
-maintained for different Raspbian releases and tested on the different Raspberry Pi boards.
+maintained for different Raspbian releases and tested on the different Raspberry Pi board models.
 
 The GBD server executable (`gbdserver`) and GBD DSP library (`gbd.so`) for the current GBD release v0.20 have been 
-compiled for the official 32-bit Raspbian 9.4 Stretch:
+compiled for the official 32-bit (ARMv7-compatible) Raspbian 9.4 Stretch:
 
     pi@raspberrypi:~ $ lsb_release -a 2>/dev/null
     Distributor ID:   Raspbian
@@ -63,9 +63,9 @@ compiled for the official 32-bit Raspbian 9.4 Stretch:
     Codename:         stretch
 
     pi@raspberrypi:~ $ uname -a
-    Linux raspberrypi 4.14.34-v7+ #1110 SMP Mon Apr 16 15:18:51 BST 2018 armv7l GNU/Linux
+    Linux raspberrypi 4.14.34-v7+ #1110 SMP [...] armv7l GNU/Linux
 
-In paritcular:
+In particular:
 
 * The GBD server executable has dynamic linking dependencies on `libc.so` and `libdl.so`:
 
@@ -103,13 +103,16 @@ In paritcular:
       Tag_ABI_VFP_args: VFP registers
 
 As noted, the build platform was the RPi model 3B. Although the underlying SoC/CPU for the RPi 3 is 
-Cortex-A53 which is ARMv8 64bit, the binaries for the official Raspbian release are still 32-bit, e.g.:
+Cortex-A53 which is ARMv8 64bit, userland for the official Raspbian release is still 32-bit, e.g.:
 
-    $ file gbdserver
-    gbdserver: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), 
-    dynamically linked, interpreter /lib/ld-linux-armhf.so.3, for GNU/Linux 3.2.0
+    pi@raspberrypi:~ $ uname -m
+    armv7l
 
-In addition, given the compiler flags used, these GBD binaries will probably also execute on RPi 2 running Stretch 
+    pi@raspberrypi:~ $ file /lib/arm-linux-gnueabihf/libc-2.24.so
+    /lib/arm-linux-gnueabihf/libc-2.24.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV) ... 
+    for GNU/Linux 3.2.0
+    
+In theory, these ARMv7-compatible GBD binaries should also execute on RPi 2 running Stretch
 (not tested). The system specs for the RPi model 3B used were:
 
 * *BCM283x SoC:*
