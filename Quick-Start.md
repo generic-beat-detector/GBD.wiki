@@ -73,7 +73,8 @@ This section provides an entry-point ALSA PCM device definition and test setup f
 
 <h4>STEP 1, <i>GBD Server Launch</i></h4>
 
-* Make sure that the RPi Internet connection is up.
+* For freeware GBD, first make sure that the RPi Internet connection is up. Commercial versions of GBD
+  do not require Internet connectivity.
 
 * Launch the GBD server. No `root` privileges required. A numeric port value
   must be specified though, e.g.:
@@ -100,20 +101,20 @@ This section provides an entry-point ALSA PCM device definition and test setup f
 	* The GBD server instance only requires Internet 
 	  connectivity for this one-time and start-up authentication phase. 
 	  For the rest of the duration of the GBD server instance's lifetime, it
-  	  never (re-)connects to the Internet (again).
+  	  never (re-)connects to the Internet.
 
 	* The remote authentication server limits connection attempts to approx.
       one connection per 20 seconds or so -- regardless of the source of the
       request (IP address). Thus, if for some reason the GBD server instance 
  	  is terminated by the user before this wait interval expires, the user
       should "chill out" for a few seconds before attempting to restart the 
-      GBD server. However, recall that other users may also be making requests
+      GBD server. However, recall that other users might also be making requests
       to the authentication server. In brief, try to maintain a GBD server
       instance for as long as possible to avoid inconveniences. One may even
-	  configure a systemd service to this end.
+	  configure a systemD service to this end.
 
 	* After successful authentication, recall that the GBD server will still 
-	  require LAN connectivity for GBD client connection.
+	  require LAN connectivity for GBD client connection (economy GBD setups).
   
 * Inspect the state of the GBD server socket, e.g.:
 
@@ -252,7 +253,7 @@ On the RPi machine:
          pi@raspberrypi:~ $ ./gbd-text-display
 
   * The (ridiculously amateur and hacked-up) `gbd-gl.c` OpenGL program emulates a simple LED configuration. Feel free to improve it, e.g.
-    porting to OpenGL ES (or something). This version hogs the CPU and should only be use for verifying that GBD
+    porting to OpenGL ES (or something). This version hogs the CPU and should only be used for verifying that GBD
     actually works as advertised. The sequence of "light patterns" in the emulation is kept deliberately simple to 
     allow for a scrupulous assessment of the performance of the beat detection algorithm. Compile and execute with:
 
@@ -278,7 +279,7 @@ For instance, run:
 Recall that the `gbd.so` library (which performs the actual signal processing) is loaded by `gbdsever` instance.
  
 The beat detection (and the soon-to-be-added music DSP analysis algorithms) rely heavily on the *Fast Fourier Transform (FFT)*. Beat detection in particular not only executes several instances of the FFT per PCM signal, but also has to 
-compute them sequentially; the input of one instance requires the output of a previous one. This means that the
+compute them in a serialized fashion; the output of one FFT instance is used as the input of the next FFT instance. This means that the
 algorithm cannot take advantage of all the cores of the RPi SMP. However, it is quite impressive that what would have been prohibitively heavy realtime FFT usage for regular desktop machines around 20 years ago consumes only an average of less than 5% on a single core of the RPi.
 
 ### TCP/IP Network (PCM) Bandwith Usage (Economy GBD Setups Only)
@@ -297,22 +298,21 @@ TCP sockets in economy GBD setups. As discussed, please make an effort to test G
 either a "dedicated" WiFi setup or Ethernet, and for 4-to-8 hours non-stop;
 noting the occurrences and the duration of any (unlikely) instances of underruns.
 
-Standalone RPi GBD models are not subject to this (potential) problem.
+Standalone RPi GBD setups are not subject to this problem.
 
 ### Abrupt RPi Shutdown and Stale IPC Files
 
-The GBD music DSP analysis library uses Linux POSIX SHM for beat count IPC with the IoT maker's
+The GBD music DSP analysis library uses Linux POSIX shared memory (SHM) for beat count IPC with the IoT maker's
 Light/LED control engine. An abrupt RPi system shutdown (e.g. sudden power loss
 without graceful OS poweroff) may result in a stale `/dev/shm/gbd` file
 that persists across reboot. This file will be unusable and the system
-might even set file ownership to `root:root`. Should this occur, the
+might even set file ownership to `root:root` upon reboot. Should this occur, the
 GBD server will fail to start. If the first instance of the server
 after system (re)boot authenticates successfully but then exits with an
 error, e.g. 
 
     init:1210:: Permission denied
 
-per GBD client connection attempt, 
 check for the presence of a stale and possibly `root` owned `/dev/shm/gbd`
 file. Delete it if it exists then restart the GBD server.
 
