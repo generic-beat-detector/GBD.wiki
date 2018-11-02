@@ -74,11 +74,11 @@ The Raspberry Pi was selected as the commodity hardware platform for the GBD cor
       Note that the latency issues apply to both the 3.5mm line-out and the HDMI on-board interfaces. Feel free to experiment and prove us wrong! Also recall that the 3.5mm line-out on-board device was not meant for Hi-Fi audio.
 	
    * DJ setups using external hardware mixers not only demand low-latency (both input and output), 
-     i.e. a high degree of "responsiveness" to the DJ's actions, but also will typically
+     i.e. a high degree of responsiveness to the DJ's actions, but also will typically
      employ physical audio routing connectors such as some form of a line-out-to-line-in adapter/cord.
-     The RPi does not include support for line-in. Alternative RPi audio input sinks for
-     external sound sources such as Bluetooth audio may be fine for home use, but
-     the input latencies incurred make them impractical for a DJ setup.
+     The RPi on-board soundcard does not include support for line-in. Alternative RPi audio input sinks for
+     external sound sources such as Bluetooth audio or (most) USB line-in adapters may be fine for home/ regular use, but
+     the input latencies incurred make them impractical for a "party" DJ setup.
 
   PC's/Laptops generally come equipped with low-latency and HiFi audio interfaces.
   Alternatively, for a standalone RPi solution, various GPIO (I2S/I2C) PiHat/addon soundcards are available for 
@@ -88,7 +88,7 @@ The Raspberry Pi was selected as the commodity hardware platform for the GBD cor
 * Economy GBD Setup Issues: TCP vs. UDP
 
   GBD currently uses TCP rather than UDP
-  sockets for transmission of raw (PCM) signals between the GBD client (PCM plugin) and
+  sockets for transmission of raw PCM signals between the GBD client (PCM plugin) and
   GBD server. Although UDP is typically the ideal transport-layer protocol 
   for timely and realtime delivery of signals, robust beat detection also
   requires reliable delivery of signals. While it is possible to implement
@@ -104,14 +104,12 @@ The Raspberry Pi was selected as the commodity hardware platform for the GBD cor
   will occur, i.e. momentary breaks in live audio playback. The good news is that
   these instances are either rare or almost completely avoidable, e.g.:
 
+  * Configure the RPi, or the GBD PCM plugin host, as an access point for a "dedicated" WiFi LAN.
+  * Use a decent access point and/or avoid high congestion if the hotspot is a shared resource.
   * Use Ethernet if you suspect and observe network glitches on a bandwidth monitor. For example,
     see section [*Network Bandwidth Usage*](https://github.com/generic-beat-detector/GBD/wiki/Quick-Start#tcpip-network-pcm-bandwith-usage-economy-gbd-setups-only).
-  * Configure the RPi, or the audio player host, as an access point for a
-    "dedicated" WiFi LAN.
-  * Use a decent access point and/or avoid high congestion if the hotspot is a shared resource.
 
-  Nevertheless, future development may include switches for UDP-based protocols 
-  such as RTP.
+  Nevertheless, future development may include switches for UDP-based protocols such as RTP.
 
 ### GBD Setups for Remote Audio Players, <i>Examples</i>
 
