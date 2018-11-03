@@ -14,17 +14,16 @@ It is very important to understand the general direction that GBD development an
 
 * Freeware versions
 
-  These are the sources and binaries included on this github/GBD repository.
+  These are the sources and binaries included on this [*GBD*](https://github.com/generic-beat-detector/GBD) repository.
 	
-  Freeware versions will trade under the name *"GBD"*. These versions 
-  require online authentication. The GBD server will attempt to 
-  authenticate with an external server on the Internet at program
-  launch. Once an instance of the GBD server is running, the framework
-  will not require Internet connectivity again during the lifetime of the program's instance. See Section 
+  Freeware versions will trade under the name *"GBD"*. These versions require online authentication. The GBD server
+  attempts to authenticate itself with an external service on the Internet at program launch. Once an
+  authentication request completes successfully, no connection to the Internet is made again. See Section 
   [*GBD Server Launch*](https://github.com/generic-beat-detector/GBD/wiki/Quick-Start#test-procedure) for more details.
 
-  Freeware binaries will be compiled and tested for only a specific Rasbpian version (currently Stretch Release 9.4) and on a given Rasperry Pi model -- but H/W may not be too critical a factor as long as it supports the
-floating-point ABI used (see comments in section [*ABI compatibility*](https://github.com/generic-beat-detector/GBD/wiki/GBD-Releases-and-Directions#abi-compatibility-raspbian-and-gbd-releases) below); Raspberry Pi model 3B was used for development of this release. These binaries may or may not execute on other Raspbian releases.
+  Freeware binaries will be compiled and tested for only a specific Raspbian version (currently Stretch Release 9.4) and on a given Raspberry Pi model. Raspberry Pi model 3B was used for the development of this release. Theoretically,
+these binaries should also execute on any other ARMv7 compatible Raspberry BCM283x SoC running Raspbian Stretch (see comments in section [*ABI compatibility*](https://github.com/generic-beat-detector/GBD/wiki/GBD-Releases-and-Directions#abi-compatibility-raspbian-and-gbd-releases) below). However, there is no guarantee that they will 
+execute on some other Raspbian release.
 
   Freeware is supplied primarily to allow for testing and assessing
   GBD performance. Hopefully, this scheme will allow makers to judge
@@ -38,7 +37,7 @@ floating-point ABI used (see comments in section [*ABI compatibility*](https://g
     different site. The commercial license also removes the requirement for attribution that the MIT license of the freeware versions imposes. Nevertheless, the music DSP analysis library will still be based on the GBD freeware version.
 
   * The main difference between freeware and commercial releases, is that the latter will not require Internet connection for
-    authentication or operation. Rather, the software will only require a __one-time__ (as in "for life")
+    authentication. Rather, the software will only require a __one-time__ (as in "for life")
     purchase of a set of keys at around $5 (five US dollars) per RPi device. Any future
     updates (or previous releases) of the GBD software will continue to work with these keys on the RPi device.
 
