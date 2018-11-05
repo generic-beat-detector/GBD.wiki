@@ -142,7 +142,7 @@ application is then routed accordingly depending on whether the GBD setup is eco
 
 An example configuration can be seen in [*GBD with MPV/Lua Web Interface*](https://github.com/generic-beat-detector/GBD/wiki/Example-with-MPV-Lua).
 
-<h4>Comments:</h4>
+<h4>Comments: Bluetooth Audio vs. Web UI</h4>
 
 * Since a Bluetooth setup inescapably involves wireless streaming of audio signals, it is inherently prone to interruptions of sound 
   during playback due to electrical interference, signal loss, etc. Web configurations, 
