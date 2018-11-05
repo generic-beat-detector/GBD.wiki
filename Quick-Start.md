@@ -73,7 +73,7 @@ This section provides an entry-point ALSA PCM device definition and test setup f
 
 <h4>STEP 1, <i>GBD Server Launch</i></h4>
 
-* For freeware GBD, first make sure that the RPi Internet connection is up. Commercial versions of GBD
+* For freeware GBD, first make sure that the RPi Internet connection is up. Commercial versions for GBD
   do not require Internet connectivity.
 
 * Launch the GBD server. No `root` privileges required. A numeric port value
@@ -113,8 +113,8 @@ This section provides an entry-point ALSA PCM device definition and test setup f
       instance for as long as possible to avoid inconveniences. One may even
 	  configure a systemD service to this end.
 
-	* After successful authentication, recall that the GBD server will still 
-	  require LAN connectivity for GBD client connection (economy GBD setups).
+  After successful authentication, recall that the GBD server will still 
+  require LAN connectivity for GBD client connection in economy GBD setups.
   
 * Inspect the state of the GBD server socket, e.g.:
 
@@ -233,7 +233,7 @@ This section provides an entry-point ALSA PCM device definition and test setup f
   * __NOTE:__ The very first audio player connection (i.e. via the GBD client) after GBD server launch 
      usually takes a second or two for the GBD server to dynamically allocate resources 
      for the GBD library. But once these resources have been allocated, they are maintained
-     for the life time of the server instance. So, after this first time connection, future GBD client connection
+     for the lifetime of the server instance. So, after this first time connection, future GBD client connection
      requests will complete without noticeable latency.
 
   Thoroughly inspect the `aplay(1)` output above and compare it to your execution instances. At the very least,
