@@ -89,7 +89,7 @@ a few tricks that can be employed when troubleshooting these matters:
       pulseaudio 15366 user  mem    CHR  116,3           561 /dev/snd/pcmC0D0p
       pulseaudio 15366 user   22u   CHR  116,3      0t0  561 /dev/snd/pcmC0D0p
 
-  Try this by visiting any video/music hosting site. Notice that `COMMAND` now reads `pulseaudio` and not the name of the audio application (i.e. the browser). 
+  Try this by visiting any video/music streaming site. Notice that `COMMAND` now reads `pulseaudio` and not the name of the audio application (i.e. the browser). 
 
   Now try closing the respective browser window/tab, and then execute `sync(1)` then `lsof(1)` to check whether the audio device has been released. 
 
