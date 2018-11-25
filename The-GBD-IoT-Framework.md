@@ -178,7 +178,7 @@ source and the GBD core qualifies as a capture configuration. For example:
 * A GBD setup involving PCM obtained via line-in or on-board mic is by 
   definition a capture setup. 
 
-* On the other hand, a GBD setup involving Bluetooth audio capture via an A2DP S/W service running on the RPi BT audio
+* On the other hand, a GBD setup involving Bluetooth audio capture via an [A2DP S/W service](https://github.com/generic-beat-detector/GBD/wiki/GBD-and-BlueAlsa-PCM) running on the RPi BT audio
   sink, and where the source of the PCM is a remote digital audio player processing a pre-recorded digital audio track 
   is to be considered as a playback configuration rather than a capture setup.
 
