@@ -170,3 +170,26 @@ An example configuration can be seen in [*GBD with MPV/Lua Web Interface*](https
   assignments in WiFi setups may (occasionally) require some configuration effort by the end user. A headless RPi
   device in these situations makes things even more difficult.
 
+### GBD Setups, Capture Vs. Playback
+
+Essentially, any GBD setup where some form of *Analog-to-Digital Conversion (ADC)* was performed between the audio 
+source and the GBD core qualifies as a capture configuration. For example:
+
+* A GBD setup involving PCM obtained via line-in or on-board mic is by 
+  definition a capture setup. 
+
+* On the other hand, a GBD setup involving Bluetooth audio capture via an A2DP S/W service running on the RPi BT audio
+  sink, and where the source of the PCM is a remote digital audio player processing a pre-recorded digital audio track 
+  is to be considered as a playback configuration rather than a capture setup.
+
+For reliable GBD operation, playback configurations are generally recommended over capture setups:
+
+* *Noisy environments:* The PCM obtained in a capture setup involving a
+  microphone will contain noise signals picked up from the sorrounding
+  along with the desirable music signals. In contrast, since playback
+  configurations involve only the PCM of a recorded audio track,
+  these GBD setups will work identically in any environment. 
+
+* *Capture Volume Settings:* Careful calibration of capture volume settings is
+  crucial for reliable realtime GBD operation. Establishing proper system
+  volume settings in capture setups can be quite tricky.
