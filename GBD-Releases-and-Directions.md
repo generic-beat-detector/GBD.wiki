@@ -52,7 +52,7 @@ As noted, freeware GBD will only be maintained for a specific Rasbian release; f
 before being ported to a newer Raspbian release. Commercial versions, however, will actively be
 maintained for different Raspbian releases and tested on the different Raspberry Pi board models.
 
-The GBD server executable (`gbdserver`) and GBD DSP library (`gbd.so`) for the current GBD release v0.20 have been 
+The GBD server executable (`gbdserver`) and GBD DSP library (`gbd.so`) for the current GBD release v0.21 have been 
 compiled for the official 32-bit (ARMv7-compatible) Raspbian 9.4 Stretch:
 
     pi@raspberrypi:~ $ lsb_release -a 2>/dev/null

@@ -7,7 +7,7 @@ who wishes to create events (e.g. light control) that are automatically synchron
 
 ## Features
 
-The music analysis library of the current GBD release, v0.20, performs the following 
+The music analysis library of the current GBD release, v0.21, performs the following 
 realtime and generic beat detection:
 
 * Bass beat detection in frequencies less than 200Hz
