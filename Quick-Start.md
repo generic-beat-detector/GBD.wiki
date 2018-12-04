@@ -16,7 +16,7 @@ different host OS/Platform.
 ### GBD Server and DSP Library Installation on RPi
 
 The GBD server executable (`gbdserver`) and GBD DSP library binary (`gbd.so`) are included in the repository.
-The current GBD release is v0.20. With regard to ABI compatibility, these binaries have been built for the official 32-bit Raspbian/Debian 9.4 (Stretch)
+The current GBD release is v0.21. With regard to ABI compatibility, these binaries have been built for the official 32-bit Raspbian/Debian 9.4 (Stretch)
 and tested on a Raspberry Pi Model 3B. Refer to section [*ABI Compatibility*](https://github.com/generic-beat-detector/GBD/wiki/GBD-Releases-and-Directions#abi-compatibility-raspbian-and-gbd-releases) for a detailed discussion on 
 possible ABI issues if you intend to use a different Raspberry platform. 
 
@@ -262,7 +262,7 @@ On the RPi machine:
 
 On the GBD client (PCM plugin) host:
 
-* Re-run the `aplay(1)` command. If testing with [*gbd-house-mix.wav*](https://www.dropbox.com/s/j16x71cybl6cdy7/gbd-house-mix.wav?dl=0), then you should witness the same *exact* beat detection output as shown on [*Youtube GBD OpenGL Demo video*](https://youtu.be/1wmrO51TZqA).
+* Re-run the `aplay(1)` command. If testing with [*gbd-house-mix.wav*](https://www.dropbox.com/s/j16x71cybl6cdy7/gbd-house-mix.wav?dl=0), then you should witness beat detection output as similar to [*Youtube GBD OpenGL Demo video*](https://youtu.be/1wmrO51TZqA) (which was performed on GBD v0.20).
  
 The GBD test instructions outlined in this section have been tested and re-tested. Until one succeeds with this most
 basic GBD setup and test, please refrain from raising or opening an issue.
