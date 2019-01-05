@@ -18,7 +18,7 @@ Creativity and complexity of the sync'd light patterns is the responsibility of 
 The GBD framework is primarily designed for the __IoT maker__ industry and community 
 working with __commodity hardware__.
 
-## GBD Achitecture
+## GBD Architecture
 
 The GBD framework currently consists of:
 
@@ -180,12 +180,12 @@ source and the GBD core qualifies as a capture configuration. For example:
 
 * On the other hand, a GBD setup involving Bluetooth audio capture via an [A2DP S/W service](https://github.com/generic-beat-detector/GBD/wiki/GBD-and-BlueAlsa-PCM) running on the RPi BT audio
   sink, and where the source of the PCM is a remote digital audio player processing a pre-recorded digital audio track 
-  is to be considered as a playback configuration rather than a capture setup.
+  is to be viewed as a playback configuration rather than a capture setup.
 
 For reliable GBD operation, playback configurations are generally recommended over capture setups:
 
 * *Noisy environments:* The PCM obtained in a capture setup involving a
-  microphone will contain noise signals picked up from the sorrounding
+  microphone will contain noise signals picked up from the surrounding
   along with the desirable music signals. In contrast, since playback
   configurations involve only the PCM of a recorded audio track,
   these GBD setups will work identically in any environment. 
