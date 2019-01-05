@@ -51,7 +51,7 @@ Those configurations are especially useful if an audio player does not export sw
 to specify/control the ALSA period size of its PCM output.
 
 Now, depending on whether the GBD setup is economy or standalone RPi
-(see [*GBD Architecture*](https://github.com/generic-beat-detector/GBD/wiki/The-GBD-IoT-Framework#gbd-achitecture)), the `ipaddr` parameter will either point to
+(see [*GBD Architecture*](https://github.com/generic-beat-detector/GBD/wiki/The-GBD-IoT-Framework#gbd-architecture)), the `ipaddr` parameter will either point to
 the IP address of the remote RPi (economy setups) or the loopback IP address
 (standalone RPi models). 
 

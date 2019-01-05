@@ -54,7 +54,7 @@ allows an ordinary audio application to access a Bluetooth audio stream.
 ## BlueALSA on Desktop GNU/Linux
 
 This configuration is mainly relevant for economy GBD setups 
-(see [*GBD Architecutre*](https://github.com/generic-beat-detector/GBD/wiki/The-GBD-IoT-Framework#gbd-achitecture)). Some distro's have native package
+(see [*GBD Architecutre*](https://github.com/generic-beat-detector/GBD/wiki/The-GBD-IoT-Framework#gbd-architecture)). Some distro's have native package
 support for BlueALSA. On the other hand, for instance, Ubuntu 16.04 LTS does not include BlueALSA
 in its official repos and a build from source is required. Please consult the
 appropriate distro documentation for instructions on BlueALSA build/installation.

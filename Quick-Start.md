@@ -2,7 +2,7 @@
 
 The material in this section assumes:
 
-* An economy GBD setup as presented in [*GBD Architecture*](https://github.com/generic-beat-detector/GBD/wiki/The-GBD-IoT-Framework#gbd-achitecture) with the source of the PCM being an audio player executing locally on the PC/laptop.
+* An economy GBD setup as presented in [*GBD Architecture*](https://github.com/generic-beat-detector/GBD/wiki/The-GBD-IoT-Framework#gbd-architecture) with the source of the PCM being an audio player executing locally on the PC/laptop.
 
 * A GNU/Linux host for the GBD client (i.e. the GBD PCM plugin). Any standard GNU/Linux distro should do. 
   Ubuntu 16.04 LTS AMD64 was used.
@@ -293,7 +293,7 @@ For example:
 
 ### TCP/IP Bandwidth and Audio Stream Underruns (Economy GBD Setups Only)
 
-Section [*GBD Architecture*](https://github.com/generic-beat-detector/GBD/wiki/The-GBD-Framework#gbd-achitecture) explained the reasons behind using 
+Section [*GBD Architecture*](https://github.com/generic-beat-detector/GBD/wiki/The-GBD-Framework#gbd-architecture) explained the reasons behind using 
 TCP sockets in economy GBD setups. As discussed, please make an effort to test GBD (preferably) with 
 either a "dedicated" WiFi setup or Ethernet, and for 4-to-8 hours non-stop;
 noting the occurrences and the duration of any (unlikely) instances of underruns.
