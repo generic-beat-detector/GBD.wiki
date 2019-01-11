@@ -11,6 +11,9 @@ It is recommended that an effort is made to first get GBD working with the setup
 on this page before proceeding with any form of application development with the GBD framework on a 
 different host OS/Platform.
 
+__NOTE:__ Freeware binaries for an Ubuntu x86-64 PC host have also been included for testing convenience. For backwards compatibility, these binaries have been built on Ubuntu 16.04, and should also work on Ubuntu 18.04. 
+Installation and use of these PC modules is identical to a stand-alone Rasperry Pi setup.
+
 ## GBD Installation
 
 ### GBD Server and DSP Library Installation on RPi
