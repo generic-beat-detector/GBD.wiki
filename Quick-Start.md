@@ -25,7 +25,8 @@ possible ABI issues if you intend to use a different Raspberry platform.
 
 * The GBD DSP library is a [*LADSPA*](https://www.ladspa.org/) module and must be installed under `/usr/lib/ladspa/`, e.g.:
 
-      $ sudo install -m 644 gbd.so /usr/lib/ladspa
+      $ sudo mkdir /usr/lib/ladspa
+      $ sudo install -m 644 gbd.so /usr/lib/ladspa/
 
 * On the other hand, the GBD server executable can be run from any location on the file system. 
 
@@ -35,6 +36,7 @@ The `gbdclient/gbdclient.c` file defines an *ALSA external PCM filter plugin* fo
 ALSA is the official/core sound system for GNU/Linux. This PCM plugin works transparently for both an economy or 
 standalone RPi GBD model. To build and install this PCM plugin on an x86_64 host (i.e. economy GBD setup):
 
+      $ sudo apt-get install libasound2-dev libasound2-plugins ## ALSA Dependencies
       $ cd gbdclient
       $ mv Makefile-x86_64 Makefile
       $ make 
