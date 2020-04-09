@@ -83,7 +83,7 @@ This section provides an entry-point ALSA PCM device definition and test setup f
 
 	  $ ./gbdserver -p 7777
 
-  At this juncture, the GBD server will first attempt to authenticate 
+  At this juncture, the GBD server will attempt to authenticate 
   itself using the cracked `/usr/local/share/rtbeats/rtbeats-keys` keys (or, for older GBD versions, with a remote server on the Internet) before starting to listen
   for incoming connections from a GBD client. If it prints
 
