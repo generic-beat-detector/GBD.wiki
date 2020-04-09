@@ -19,11 +19,9 @@ This mode of beat detection is referred to as *GBD Standard*. An OpenGL LED emul
 Note that while GBD's realtime beat detection is sturdy, it still requires some "compliance" on the part of the user if it is to function in the most generic manner possible, i.e. across the variety of music genres. For the best results, the quality of the music should be that of professional studio CD recordings: preferably WAV PCM or, at least, an encoding by an industry-standard audio format converter. For example, pirated `.mp3` downloads from the Internet (i.e. poorly encoded or transcoded formats) or amateur recordings are likely to produce unsatisfactory
 results.
 
-We remain convinced that GBD's performance outdoes most and rivals the best
-commercial offerings. Please do not hesitate to correct our confidence by notifying us of superior software. Nevertheless, with the current release expect the following:
+GBD's realtime beat prediction accuracy is decent. Nevertheless, with the current release expect the following:
 
-* For bass beats, while the algorithm has largely been calibrated/tuned for 
-  "crispy" kickdrum beat detection:
+* For bass beats, while the algorithm has largely been calibrated/tuned for "crispy" kickdrum beat detection:
 
   * Extremely intense and prolonged basslines that effectively drown kickdrum beats may 
     degrade crispy beat detection. This is true even for the human ear.
@@ -36,7 +34,7 @@ commercial offerings. Please do not hesitate to correct our confidence by notify
 
 * Snare Hits and Cymbals
 
-  Currently, the algorithm employs *pattern matching* (i.e. a limited form of "AI")
+  Currently, the algorithm employs *pattern recognition* (i.e. a limited form of "AI")
   for the detection of both snare hits and cymbals-like sounds -- bass beat detection is
   purely based on first principles, i.e. physics.
 
@@ -45,7 +43,7 @@ commercial offerings. Please do not hesitate to correct our confidence by notify
   it works impeccably for some tracks while performing fairly to poorly for others. Notoriously,
   false positives are often due to signals containing samples that have been *clipped* (i.e. non-linear distortion),
   e.g. disproportionately loud and fricative vocals/instruments. These signals generate harmonics that confuse the pattern
-  matching algorithm. An experimental neural-network based 
+  recognition algorithm. An experimental neural-network based 
   is algorithm is still under development.
 
   Detection of cymbals-like sounds is quite satisfactory.
