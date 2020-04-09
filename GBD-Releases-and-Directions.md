@@ -1,59 +1,15 @@
 ## The Good, the Bad and the Ugly
 
-It is very important to understand the general direction that GBD development and releases will pursue:
-
-* GBD is released under the MIT license, but is only partially open sourced.
-  For the foreseeable future, the GBD server and library will remain as __closed-source__ 
-  distributions. Nevertheless,
-  these binaries will be available as both __freeware__ and __commercial__ versions.
-
-  On the other hand, the GBD client program is meant to serve as a PCM plugin
-  for audio players or the OS sound system. To facilitate integration with an arbitrary audio player
-  or some other OS (independent) platform, this part of the GBD framework is __open-sourced__. See section
-  [*Notes for PCM Plugin Writers*](https://github.com/generic-beat-detector/GBD/wiki/Notes-for-GBD-Client-PCM-Plugin-Writers).
-
-* Freeware versions
-
-  These are the sources and binaries included on this [*GBD*](https://github.com/generic-beat-detector/GBD) repository.
-	
-  Freeware versions will trade under the name *"GBD"*. These versions require online authentication. The GBD server
-  attempts to authenticate itself with an external service on the Internet at program launch. Once an
-  authentication request completes successfully, no connection to the Internet is made again. See Section 
-  [*GBD Server Launch*](https://github.com/generic-beat-detector/GBD/wiki/Quick-Start#test-procedure) for more details.
-
-  Freeware binaries will be compiled and tested for only a specific Raspbian version (currently Stretch Release 9.4) and on a given Raspberry Pi model. Raspberry Pi model 3B was used for the development of this release. Theoretically,
-these binaries should also execute on any other ARMv7 compatible Raspberry BCM283x SoC running Raspbian Stretch (see comments in section [*ABI compatibility*](https://github.com/generic-beat-detector/GBD/wiki/GBD-Releases-and-Directions#abi-compatibility-raspbian-and-gbd-releases) below). However, there is no guarantee that they will 
-execute on some other Raspbian release.
-
-  Freeware is supplied primarily to allow for testing and assessing
-  GBD performance. Hopefully, this scheme will allow makers to judge
-  whether or not GBD satisfies their criteria or purposes before, say,
-  committing themselves to a commercial version. Commercial releases do
-  not require require Internet connectivity for authentication.
-  
-* Commercial versions
-
-  * Commercial releases are likely to trade under a different name from GBD and will be distributed from a 
-    different site. The commercial license also removes the requirement for attribution that the MIT license of the freeware versions imposes. Nevertheless, the music DSP analysis library will still be based on the GBD freeware version.
-
-  * The main difference between freeware and commercial releases, is that the latter will not require Internet connection for
-    authentication. Rather, the software will only require a __one-time__ (as in "for life")
-    purchase of a set of keys at around $5 (five US dollars) per RPi device. Any future
-    updates (or previous releases) of the GBD software will continue to work with these keys on the RPi device.
-
-  * Binaries for the commercial versions will be made available for the different Raspbian releases and 
-    will also undergo extensive tests/benchmarks on the different Raspberry Pi boards.
-
-  * Commercial releases will be available as of (around) September 2018. More information will be included on this page.
+GBD is released under the MIT license, but is only partially open sourced.
+For the foreseeable future, the GBD server and library will remain as __closed-source__ 
+distributions. On the other hand, the GBD client program is meant to serve as a PCM plugin
+for audio players or the OS sound system. To facilitate integration with an arbitrary audio player
+or some other OS (independent) platform, this part of the GBD framework is __open-sourced__. See section
+[*Notes for PCM Plugin Writers*](https://github.com/generic-beat-detector/GBD/wiki/Notes-for-GBD-Client-PCM-Plugin-Writers).
 
 ## ABI Compatibility: Raspbian and GBD Releases
 
-As noted, freeware GBD will only be maintained for a specific Rasbian release; for a period of time
-before being ported to a newer Raspbian release. Commercial versions, however, will actively be
-maintained for different Raspbian releases and tested on the different Raspberry Pi board models.
-
-The GBD server executable (`gbdserver`) and GBD DSP library (`gbd.so`) for the current GBD release v0.21 have been 
-compiled for the official 32-bit (ARMv7-compatible) Raspbian 9.4 Stretch:
+The GBD server executable (`gbdserver`) and GBD DSP library (`gbd.so`) for the current GBD release have been compiled for the official 32-bit (ARMv7-compatible) Raspbian 9.4 Stretch:
 
     pi@raspberrypi:~ $ lsb_release -a 2>/dev/null
     Distributor ID:   Raspbian
