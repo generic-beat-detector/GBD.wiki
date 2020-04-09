@@ -5,31 +5,31 @@ The material in this section assumes:
 * An economy GBD setup as presented in [*GBD Architecture*](https://github.com/generic-beat-detector/GBD/wiki/The-GBD-IoT-Framework#gbd-architecture) with the source of the PCM being an audio player executing locally on the PC/laptop.
 
 * A GNU/Linux host for the GBD client (i.e. the GBD PCM plugin). Any standard GNU/Linux distro should do. 
-  Ubuntu 16.04 LTS AMD64 was used.
+  Ubuntu 18.04 LTS AMD64 was used.
 
 It is recommended that an effort is made to first get GBD working with the setup and utilities described 
 on this page before proceeding with any form of application development with the GBD framework on a 
 different host OS/Platform.
 
-__NOTE:__ Freeware binaries for an Ubuntu x86-64 PC host have also been included for testing convenience --
- installation and use of these PC modules is identical to a standalone Raspberry Pi setup. For backwards compatibility, these binaries have been built on Ubuntu 16.04 LTS, and should also work on Ubuntu 18.04 LTS (tested). 
-
 ## GBD Installation
 
-### GBD Server and DSP Library Installation on RPi
+### GBD Server and DSP Library Installation on ARM Raspbian and x86-64 Ubuntu 18.04
 
-The GBD server executable (`gbdserver`) and GBD DSP library binary (`gbd.so`) are included in the repository.
-The current GBD release is v0.21. With regard to ABI compatibility, these binaries have been built for the official 32-bit Raspbian/Debian 9.4 (Stretch)
-and tested on a Raspberry Pi Model 3B. Refer to section [*ABI Compatibility*](https://github.com/generic-beat-detector/GBD/wiki/GBD-Releases-and-Directions#abi-compatibility-raspbian-and-gbd-releases) for a detailed discussion on 
-possible ABI issues if you intend to use a different Raspberry platform. 
+Three sets of the GBD server executable (`gbdserver`) and GBD DSP library (`gbd.so`) binaries are included in the repository. The `armv6l` directory contains binaries for RPi Zero. The binaries in `armv71` have been tested on RPi 3B. The PC versions are in `x86-64-ubuntu-18.04`.
+
+For the ARM versions, the development platform was the official 32-bit Raspbian/Debian 9.4 (Stretch) OS on 
+Raspberry Pi Model 3B -- with cross-compilation for `armv6l`. Refer to section [*ABI Compatibility*](https://github.com/generic-beat-detector/GBD/wiki/GBD-Releases-and-Directions#abi-compatibility-raspbian-and-gbd-releases) for a detailed discussion of possible ABI issues if you intend to use a different Raspberry platform. 
 
 * The GBD DSP library is a [*LADSPA*](https://www.ladspa.org/) module and must be installed under `/usr/lib/ladspa/`, e.g.:
 
       $ sudo mkdir /usr/lib/ladspa
       $ sudo install -m 644 gbd.so /usr/lib/ladspa/
 
-* On the other hand, the GBD server executable can be run from any location on the file system. 
+* The GBD server executable can be run from any location on the file system. The current GBD release removes the cloud authentication requirement and includes the "cracked" `rtbeats-keys` keys in directory `usr`. These keys must be installed in the following location for the GBD server to work:
 
+      $ sudo mkdir -p /usr/local/share/rtbeats
+      $ sudo install -m 644 usr/local/share/rtbeats/rtbeats-keys /usr/local/share/rtbeats/
+ 
 ### GBD Client (PCM Plugin) Install
 
 The `gbdclient/gbdclient.c` file defines an *ALSA external PCM filter plugin* for a GNU/Linux-based GBD setup.
@@ -78,19 +78,14 @@ This section provides an entry-point ALSA PCM device definition and test setup f
 
 <h4>STEP 1, <i>GBD Server Launch</i></h4>
 
-* For freeware GBD, first make sure that the RPi Internet connection is up. Commercial versions for GBD
-  do not require Internet connectivity.
-
 * Launch the GBD server. No `root` privileges required. A numeric port value
   must be specified though, e.g.:
 
 	  $ ./gbdserver -p 7777
 
   At this juncture, the GBD server will first attempt to authenticate 
-  itself either using local keys on disk (commercial version) or with a remote server on the Internet (freeware version)
-  before starting to listen
-  for incoming connections from a GBD client. Remote authentication may take a 
-  few seconds. If it prints
+  itself using the cracked `/usr/local/share/rtbeats/rtbeats-keys` keys (or, for older GBD versions, with a remote server on the Internet) before starting to listen
+  for incoming connections from a GBD client. If it prints
 
   	  >> Authenticating... (Success)
 	  >> Listening for incoming gbdclient connections on port: 7777
@@ -101,26 +96,6 @@ This section provides an entry-point ALSA PCM device definition and test setup f
   will print the reason for "denial of service" and quit. Also see 
   [*A Known GBD Server IPC Issue*]( https://github.com/generic-beat-detector/GBD/wiki/Quick-Start#abrupt-rpi-shutdown-and-stale-ipc-files) that may occur during application startup.
 
-  __Notes for freeware GBD:__
-  
-	* The GBD server instance only requires Internet 
-	  connectivity for this one-time and start-up authentication phase. 
-	  For the rest of the duration of the GBD server instance's lifetime, it
-  	  never (re-)connects to the Internet.
-
-	* The remote authentication server limits connection attempts to approx.
-      one connection per 20 seconds or so -- regardless of the source of the
-      request (IP address). Thus, if for some reason the GBD server instance 
- 	  is terminated by the user before this wait interval expires, the user
-      should "chill out" for a few seconds before attempting to restart the 
-      GBD server. However, recall that other users might also be making requests
-      to the authentication server. In brief, try to maintain a GBD server
-      instance for as long as possible to avoid inconveniences. One may even
-	  configure a systemD service to this end.
-
-  After successful authentication, recall that the GBD server will still 
-  require LAN connectivity for GBD client connection in economy GBD setups.
-  
 * Inspect the state of the GBD server socket, e.g.:
 
 	  $ sudo netstat -tapn | egrep '(^Proto|gbdserver)'
