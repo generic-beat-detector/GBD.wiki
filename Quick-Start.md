@@ -102,6 +102,12 @@ This section provides an entry-point ALSA PCM device definition and test setup f
 	  Proto Recv-Q Send-Q Local Address  Foreign Address State   PID/Program name
 	  tcp        0      0 0.0.0.0:7777   0.0.0.0:*       LISTEN  29122/gbdserver 
 
+  or 
+
+      $ sudo ss -tapn | egrep '(^State|gbdserver)' 
+      State    Recv-Q   Send-Q   Local Address:Port   Peer Address:Port                                                                                   
+      LISTEN   0        1        0.0.0.0:7777         0.0.0.0:*          users:(("gbdserver",pid=29122,fd=4))
+
   At this point, the GBD server is up and running; ready to receive PCM signals from the
   GBD client and to pass them to the GBD library for realtime beat analysis. What is now required
   is to configure the GBD client's host system (i.e. ALSA in this case) to deliver signals with the 
