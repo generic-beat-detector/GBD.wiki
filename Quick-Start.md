@@ -241,17 +241,19 @@ On the RPi machine:
   * The (ridiculously amateur and hacked-up) `gbd-gl.c` OpenGL program emulates a simple LED configuration. Feel free to improve it, e.g.
     porting to OpenGL ES (or something). This version hogs the CPU and should only be used for verifying that GBD
     actually works as advertised. The sequence of "light patterns" in the emulation is kept deliberately simple to 
-    allow for a scrupulous assessment of the performance of the beat detection algorithm. Compile and execute with:
+    allow for a scrupulous assessment of the accuracy of the beat detection algorithm. Compile and execute with:
 
         pi@raspberrypi:~ $ gcc -Wall -O2 gbd-gl.c -o gbd-gl -lglut -lGLU -lGL -lrt -lm
         pi@raspberrypi:~ $ ./gbd-gl 
+
+  * If you have a WS281x-type LED strip at your disposal, check [*GBD rpi_ws281x*](https://github.com/generic-beat-detector/GBD/tree/master/maker-templates/rpi_ws281x) out.
 
 On the GBD client (PCM plugin) host:
 
 * Re-run the `aplay(1)` command. If testing with [*gbd-house-mix.wav*](https://www.dropbox.com/s/j16x71cybl6cdy7/gbd-house-mix.wav?dl=0), then you should witness beat detection output as similar to [*Youtube GBD OpenGL Demo video*](https://youtu.be/1wmrO51TZqA) (which was performed on GBD v0.20).
  
-The GBD test instructions outlined in this section have been tested and re-tested. Until one succeeds with this most
-basic GBD setup and test, please refrain from raising or opening an issue.
+The GBD test instructions outlined in this section have been tested and re-tested. Until one succeeds with this most basic GBD setup and test, please refrain from raising or opening an issue.
+
 
 ## System Metrics
 
